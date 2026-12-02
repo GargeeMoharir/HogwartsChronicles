@@ -1,0 +1,1438 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "You visit Diagon Alley for the first time. Which shop do you want to visit first?",
+      "image": "assets/images/diagon-alley.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ollivanders",
+          "signals": {
+            "curiosity": 2,
+            "individuality": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Flourish & Blotts",
+          "signals": {
+            "curiosity": 2,
+            "knowledge": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Magical Menagerie",
+          "signals": {
+            "curiosity": 1,
+            "empathy": 2
+          }
+        },
+        {
+          "id": "d",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "independence": 2,
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 2,
+      "question": "You see some boys making fun of a Muggle-born student. What do you do?",
+      "image": "assets/images/hogwarts-courtyard.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Step in and tell them to stop.",
+          "signals": {
+            "courage": 2,
+            "justice": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Go over to the student and make sure they are alright.",
+          "signals": {
+            "empathy": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Find a way to turn the situation around without confronting them directly.",
+          "signals": {
+            "creativity": 2,
+            "socialConfidence": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Get a professor involved.",
+          "signals": {
+            "caution": 2,
+            "authorityTrust": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "independence": 1,
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 3,
+      "question": "Ollivanders asks you to choose a wand core. Which one do you gravitate towards?",
+      "image": "assets/images/ollivanders.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phoenix feather",
+          "signals": {
+            "independence": 2,
+            "ambition": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Dragon heartstring",
+          "signals": {
+            "determination": 2,
+            "confidence": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Unicorn hair",
+          "signals": {
+            "empathy": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Something less conventional",
+          "type": "custom",
+          "signals": {
+            "individuality": 2,
+            "openness": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 4,
+      "question": "You are on your way to Hogwarts and need to find Platform 9¾. What do you do?",
+      "image": "assets/images/kings-cross.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Walk confidently towards the wall.",
+          "signals": {
+            "confidence": 2,
+            "riskTaking": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Watch what other people do first.",
+          "signals": {
+            "observation": 2,
+            "caution": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Ask someone where you are supposed to go.",
+          "signals": {
+            "practicality": 2,
+            "openness": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Try to work it out yourself.",
+          "signals": {
+            "independence": 2,
+            "curiosity": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 5,
+      "question": "On the Hogwarts Express, who do you find yourself sitting next to?",
+      "image": "assets/images/hogwarts-express.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone who looks interesting.",
+          "signals": {
+            "curiosity": 2,
+            "openness": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Someone sitting alone.",
+          "signals": {
+            "empathy": 2,
+            "sociability": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "A group that seems welcoming.",
+          "signals": {
+            "belonging": 2,
+            "sociability": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "You find an empty compartment and settle in.",
+          "signals": {
+            "independence": 2,
+            "calmness": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1,
+            "adaptability": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 6,
+      "question": "Which of these qualities do you find yourself naturally gravitating towards?",
+      "image": "assets/images/hogwarts-hallway.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone who can keep their head when everything goes wrong.",
+          "signals": {
+            "calmness": 2,
+            "determination": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Someone who notices things everyone else misses.",
+          "signals": {
+            "observation": 2,
+            "curiosity": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Someone who makes people feel like they belong.",
+          "signals": {
+            "empathy": 2,
+            "belonging": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Someone who is willing to question the way things are.",
+          "signals": {
+            "independence": 2,
+            "individuality": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "openness": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 7,
+      "question": "You are about to receive your Hogwarts timetable. Which class are you most excited about?",
+      "image": "assets/images/hogwarts-classroom.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Defence Against the Dark Arts",
+          "signals": {
+            "courage": 1,
+            "practicality": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Potions",
+          "signals": {
+            "precision": 2,
+            "patience": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Charms",
+          "signals": {
+            "curiosity": 2,
+            "creativity": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Care of Magical Creatures",
+          "signals": {
+            "empathy": 2,
+            "openness": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 8,
+      "question": "It is your first night at Hogwarts. How do you spend it?",
+      "image": "assets/images/hogwarts-dormitory.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Explore the castle while you still can.",
+          "signals": {
+            "curiosity": 2,
+            "riskTaking": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Stay up talking with the people around you.",
+          "signals": {
+            "sociability": 2,
+            "belonging": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Get comfortable and enjoy some quiet time.",
+          "signals": {
+            "calmness": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Find somewhere interesting and simply wander.",
+          "signals": {
+            "curiosity": 2,
+            "openness": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 9,
+      "question": "Which professor's personality would you be most drawn to?",
+      "image": "assets/images/hogwarts-professors.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "The one who pushes you to think for yourself.",
+          "signals": {
+            "independence": 2,
+            "knowledge": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "The one who is patient and genuinely listens.",
+          "signals": {
+            "empathy": 2,
+            "calmness": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "The one who expects a lot from you.",
+          "signals": {
+            "ambition": 2,
+            "determination": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "The one whose lessons never feel predictable.",
+          "signals": {
+            "curiosity": 2,
+            "creativity": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 10,
+      "question": "Christmas break has arrived. Do you stay at Hogwarts or go home?",
+      "image": "assets/images/hogwarts-christmas.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go home. I would want to spend the holidays with family.",
+          "signals": {
+            "loyalty": 2,
+            "belonging": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Stay at Hogwarts. There is no way I am missing the castle at Christmas.",
+          "signals": {
+            "independence": 1,
+            "curiosity": 2
+          }
+        },
+        {
+          "id": "c",
+          "text": "It depends on who is staying.",
+          "signals": {
+            "sociability": 2,
+            "adaptability": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 11,
+      "question": "You see someone trying to sneak out towards the Forbidden Forest. What do you do?",
+      "image": "assets/images/forbidden-forest.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop them. They clearly shouldn't be going.",
+          "signals": {
+            "caution": 2,
+            "responsibility": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Ask what they are doing before deciding.",
+          "signals": {
+            "curiosity": 2,
+            "judgment": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Let them go, but make sure they know you are worried.",
+          "signals": {
+            "loyalty": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Go with them.",
+          "signals": {
+            "riskTaking": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 12,
+      "question": "If you had a role at Hogwarts beyond being a student, what would you most want to be involved in?",
+      "image": "assets/images/hogwarts-grounds.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quidditch",
+          "signals": {
+            "competition": 2,
+            "teamwork": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Helping students who need someone in their corner.",
+          "signals": {
+            "empathy": 2,
+            "justice": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Something that challenges the rules or the people in charge.",
+          "signals": {
+            "independence": 2,
+            "courage": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Something academic or magical.",
+          "signals": {
+            "knowledge": 2,
+            "curiosity": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 2
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 13,
+      "question": "A first-year asks you to help them with their homework. What do you do?",
+      "image": "assets/images/hogwarts-library.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sit down and help them work through it.",
+          "signals": {
+            "empathy": 2,
+            "patience": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Explain enough for them to figure it out themselves.",
+          "signals": {
+            "knowledge": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Help if you have time, but you have your own work too.",
+          "signals": {
+            "practicality": 2,
+            "boundaries": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Make it more fun so they actually want to learn.",
+          "signals": {
+            "creativity": 2,
+            "socialConfidence": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 14,
+      "question": "Which magical creature fascinates you the most?",
+      "image": "assets/images/magical-creatures.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dragons",
+          "signals": {
+            "courage": 2,
+            "curiosity": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Thestrals",
+          "signals": {
+            "openness": 2,
+            "observation": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Hippogriffs",
+          "signals": {
+            "empathy": 1,
+            "independence": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Something dangerous and mysterious.",
+          "signals": {
+            "curiosity": 2,
+            "riskTaking": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+  "id": 15,
+  "question": "You have an afternoon free in Hogsmeade. Where do you find yourself wandering into?",
+  "image": "assets/images/hogsmeade.jpg",
+  "options": [
+    {
+      "id": "a",
+      "text": "Honeydukes",
+      "signals": {
+        "spontaneity": 1,
+        "playfulness": 2
+      }
+    },
+    {
+      "id": "b",
+      "text": "Zonko's Joke Shop",
+      "signals": {
+        "creativity": 2,
+        "spontaneity": 1
+      }
+    },
+    {
+      "id": "c",
+      "text": "The Three Broomsticks",
+      "signals": {
+        "sociability": 2,
+        "belonging": 1
+      }
+    },
+    {
+      "id": "d",
+      "text": "The Hog's Head",
+      "signals": {
+        "independence": 2,
+        "curiosity": 1
+      }
+    },
+    {
+      "id": "e",
+      "text": "Scrivenshaft's Quill Shop",
+      "signals": {
+        "knowledge": 1,
+        "individuality": 2
+      }
+    },
+    {
+      "id": "f",
+      "text": "Something else...",
+      "type": "custom",
+      "signals": {
+        "individuality": 1
+      }
+    }
+  ]
+},
+
+    {
+      "id": 16,
+      "question": "You hear that Ginny has been taken into the Chamber of Secrets. What is your first reaction?",
+      "image": "assets/images/chamber-of-secrets.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Find out everything you can before doing anything.",
+          "signals": {
+            "knowledge": 2,
+            "caution": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Someone has to go after her. You cannot just wait.",
+          "signals": {
+            "courage": 2,
+            "riskTaking": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Think about who is closest to her and how you can help them.",
+          "signals": {
+            "empathy": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Something about this does not add up. You want to know what is really happening.",
+          "signals": {
+            "observation": 2,
+            "curiosity": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 17,
+      "question": "The Triwizard Tournament has been announced, but you are not seventeen. What do you do?",
+      "image": "assets/images/triwizard-tournament.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait your turn. There will be another opportunity.",
+          "signals": {
+            "patience": 2,
+            "caution": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Look for a legitimate way to become involved.",
+          "signals": {
+            "ambition": 2,
+            "resourcefulness": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "If there is a way to enter, you are going to find it.",
+          "signals": {
+            "determination": 2,
+            "riskTaking": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "You would rather watch and learn from the people competing.",
+          "signals": {
+            "observation": 2,
+            "knowledge": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 18,
+      "question": "Everyone is saying Voldemort has returned. Do you believe them, and where do you stand?",
+      "image": "assets/images/wizarding-war.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "I believe it. Waiting for proof could be dangerous.",
+          "signals": {
+            "intuition": 2,
+            "courage": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "I need evidence before I decide what I believe.",
+          "signals": {
+            "observation": 2,
+            "knowledge": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "I do not know what is true yet, but I know whose side I would stand on.",
+          "signals": {
+            "loyalty": 2,
+            "justice": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "I would keep my position private until I understood the situation.",
+          "signals": {
+            "caution": 2,
+            "adaptability": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 19,
+      "question": "What are your feelings about Dumbledore?",
+      "image": "assets/images/dumbledore-office.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "I trust him, even if I do not always understand him.",
+          "signals": {
+            "authorityTrust": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "I respect him, but I think he keeps too much to himself.",
+          "signals": {
+            "observation": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "He is powerful, but that does not make him automatically right.",
+          "signals": {
+            "independence": 2,
+            "criticalThinking": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "I would rather judge him by what he does than what people say about him.",
+          "signals": {
+            "practicality": 2,
+            "observation": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 20,
+      "question": "Which person at Hogwarts do you think has the best personality?",
+      "image": "assets/images/hogwarts-great-hall.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone who makes everyone around them feel included.",
+          "signals": {
+            "empathy": 2,
+            "belonging": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Someone who can make people laugh when things get difficult.",
+          "signals": {
+            "humour": 2,
+            "resilience": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Someone who is difficult to impress but deeply loyal once they care.",
+          "signals": {
+            "loyalty": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Someone who always seems to know exactly what they want.",
+          "signals": {
+            "ambition": 2,
+            "confidence": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Someone else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 21,
+      "question": "What trait are you looking for most in a partner?",
+      "image": "assets/images/hogwarts-courtyard-evening.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone who makes me feel completely understood.",
+          "signals": {
+            "empathy": 2,
+            "emotionalDepth": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Someone who keeps life interesting.",
+          "signals": {
+            "spontaneity": 2,
+            "openness": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Someone I can trust without question.",
+          "signals": {
+            "loyalty": 2,
+            "security": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Someone who challenges me and has their own ambitions.",
+          "signals": {
+            "ambition": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 22,
+      "question": "Someone very close to you has joined the opposite side in the wizarding war. How do you feel?",
+      "image": "assets/images/wizarding-war-castle.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "I could never simply stop caring about them.",
+          "signals": {
+            "loyalty": 2,
+            "empathy": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "I would want to understand why they made that choice.",
+          "signals": {
+            "curiosity": 2,
+            "empathy": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Their choice changes what I have to do, even if it hurts.",
+          "signals": {
+            "determination": 2,
+            "justice": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "I would keep hoping there was still a way to reach them.",
+          "signals": {
+            "hope": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 23,
+      "question": "How would you want someone to ask you to the Yule Ball?",
+      "image": "assets/images/yule-ball.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Something simple and sincere, just between us.",
+          "signals": {
+            "emotionalDepth": 2,
+            "privacy": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "A thoughtful gesture that clearly took some planning.",
+          "signals": {
+            "thoughtfulness": 2,
+            "romanticism": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Something completely unexpected.",
+          "signals": {
+            "spontaneity": 2,
+            "creativity": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Something dramatic enough that I would remember it forever.",
+          "signals": {
+            "romanticism": 2,
+            "confidence": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 24,
+      "question": "A professor asks you to take a group of younger students to detention. How are you with them?",
+      "image": "assets/images/hogwarts-hallway-night.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Strict. They were given instructions and should follow them.",
+          "signals": {
+            "discipline": 2,
+            "responsibility": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Firm, but I would try to understand why they got in trouble.",
+          "signals": {
+            "empathy": 2,
+            "responsibility": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "I would tell them what they need to hear and leave them to it.",
+          "signals": {
+            "independence": 2,
+            "practicality": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "I might make the situation a little easier for them if they seemed genuinely sorry.",
+          "signals": {
+            "compassion": 2,
+            "ruleFlexibility": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 25,
+      "question": "What are your views about Defence Against the Dark Arts as a subject?",
+      "image": "assets/images/dada-classroom.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Probably one of the most important things we could learn.",
+          "signals": {
+            "practicality": 2,
+            "responsibility": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Interesting, but I care more about understanding magic than fighting.",
+          "signals": {
+            "knowledge": 2,
+            "curiosity": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "It depends entirely on who is teaching it.",
+          "signals": {
+            "observation": 2,
+            "criticalThinking": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "I would want to learn everything I could. You never know when you might need it.",
+          "signals": {
+            "preparedness": 2,
+            "curiosity": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 26,
+      "question": "Do you think Peter Pettigrew was the villain?",
+      "image": "assets/images/wizarding-war-memory.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes. Whatever his reasons were, his choices caused enormous harm.",
+          "signals": {
+            "accountability": 2,
+            "justice": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Yes, but understanding why someone became that way still matters.",
+          "signals": {
+            "empathy": 2,
+            "complexity": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "I think the situation is more complicated than simply calling one person the villain.",
+          "signals": {
+            "criticalThinking": 2,
+            "complexity": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "His choices were his own, regardless of what happened around him.",
+          "signals": {
+            "accountability": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 1
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 27,
+      "question": "Which friend group at Hogwarts interests you the most?",
+      "image": "assets/images/hogwarts-friends.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Golden Trio",
+          "signals": {
+            "loyalty": 2,
+            "courage": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Draco and his group",
+          "signals": {
+            "ambition": 2,
+            "socialAwareness": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "The Silver Trio",
+          "signals": {
+            "curiosity": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "Fred and George",
+          "signals": {
+            "spontaneity": 2,
+            "creativity": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "The Marauders",
+          "signals": {
+            "adventure": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "f",
+          "text": "Lily and her friends",
+          "signals": {
+            "empathy": 2,
+            "independence": 1
+          }
+        },
+        {
+          "id": "g",
+          "text": "Someone else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 2
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 28,
+      "question": "If you could save one character, who would it be?",
+      "image": "assets/images/hogwarts-memory.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sirius Black",
+          "story": {
+            "savedCharacter": "sirius"
+          }
+        },
+        {
+          "id": "b",
+          "text": "Remus Lupin",
+          "story": {
+            "savedCharacter": "remus"
+          }
+        },
+        {
+          "id": "c",
+          "text": "Fred Weasley",
+          "story": {
+            "savedCharacter": "fred"
+          }
+        },
+        {
+          "id": "d",
+          "text": "Cedric Diggory",
+          "story": {
+            "savedCharacter": "cedric"
+          }
+        },
+        {
+          "id": "e",
+          "text": "Dobby",
+          "story": {
+            "savedCharacter": "dobby"
+          }
+        },
+        {
+          "id": "f",
+          "text": "Someone else...",
+          "type": "custom",
+          "story": {
+            "savedCharacter": "custom"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 29,
+      "question": "If you could change one event without knowing its consequences, which would it be?",
+      "image": "assets/images/time-turner.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sirius being sent to Azkaban.",
+          "story": {
+            "changedEvent": "sirius_azkaban"
+          }
+        },
+        {
+          "id": "b",
+          "text": "The Potters being betrayed.",
+          "story": {
+            "changedEvent": "potters_betrayal"
+          }
+        },
+        {
+          "id": "c",
+          "text": "Cedric's death.",
+          "story": {
+            "changedEvent": "cedric_death"
+          }
+        },
+        {
+          "id": "d",
+          "text": "The events that led to the Battle of Hogwarts.",
+          "story": {
+            "changedEvent": "battle_of_hogwarts"
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "story": {
+            "changedEvent": "custom"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": 30,
+      "question": "If the Sorting Hat could see one thing about you before choosing your house, what would you want it to understand?",
+      "image": "assets/images/sorting-hat.jpg",
+      "options": [
+        {
+          "id": "a",
+          "text": "That I care more deeply than I usually show.",
+          "signals": {
+            "emotionalDepth": 2,
+            "loyalty": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "That I will always question things for myself.",
+          "signals": {
+            "independence": 2,
+            "criticalThinking": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "That I am capable of more than people expect.",
+          "signals": {
+            "ambition": 2,
+            "determination": 1
+          }
+        },
+        {
+          "id": "d",
+          "text": "That there is more to me than what people see first.",
+          "signals": {
+            "complexity": 2,
+            "individuality": 1
+          }
+        },
+        {
+          "id": "e",
+          "text": "Something else...",
+          "type": "custom",
+          "signals": {
+            "individuality": 2
+          }
+        }
+      ]
+    }
+  ]
+}

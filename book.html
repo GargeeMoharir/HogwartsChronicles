@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Hogwarts Chronicle</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/book.css">
+</head>
+
+<body>
+
+    <main class="book-container">
+
+        <!-- Book Header -->
+        <header class="book-header">
+            <a href="chronicle.html" class="back-link">
+                ← Back to Your Chronicle
+            </a>
+
+            <p class="book-eyebrow">THE HOGWARTS CHRONICLE</p>
+
+            <h1 id="character-name">Your Story</h1>
+
+            <p id="character-introduction">
+                Seven years. Countless memories. A story that belongs to you.
+            </p>
+        </header>
+
+
+        <!-- Year Navigation -->
+        <nav class="year-navigation" aria-label="Navigate Hogwarts years">
+
+            <button
+                type="button"
+                id="previous-year"
+                aria-label="Previous year"
+                disabled
+            >
+                ← Previous
+            </button>
+
+            <div class="year-list" id="year-list">
+                <button type="button" class="year-button active" data-year="1">
+                    Year I
+                </button>
+
+                <button type="button" class="year-button" data-year="2">
+                    Year II
+                </button>
+
+                <button type="button" class="year-button" data-year="3">
+                    Year III
+                </button>
+
+                <button type="button" class="year-button" data-year="4">
+                    Year IV
+                </button>
+
+                <button type="button" class="year-button" data-year="5">
+                    Year V
+                </button>
+
+                <button type="button" class="year-button" data-year="6">
+                    Year VI
+                </button>
+
+                <button type="button" class="year-button" data-year="7">
+                    Year VII
+                </button>
+            </div>
+
+            <button
+                type="button"
+                id="next-year"
+                aria-label="Next year"
+            >
+                Next →
+            </button>
+
+        </nav>
+
+
+        <!-- Current Year / Chapter -->
+        <section class="chapter-container" id="chapter-container">
+
+            <header class="chapter-header">
+
+                <p class="chapter-year" id="chapter-year">
+                    FIRST YEAR
+                </p>
+
+                <h2 id="chapter-title">
+                    The Beginning of Everything
+                </h2>
+
+                <p id="chapter-subtitle">
+                    A letter, a journey, and a world waiting to be discovered.
+                </p>
+
+                <div class="chapter-details">
+                    <span id="chapter-location">Hogwarts School of Witchcraft and Wizardry</span>
+                    <span class="detail-separator">✦</span>
+                    <span id="chapter-time">Year One</span>
+                </div>
+
+            </header>
+
+
+            <!-- The actual personalized story will be rendered here -->
+            <article
+                class="chapter-content"
+                id="chapter-content"
+                aria-live="polite"
+            >
+                <p>
+                    Your story is about to begin.
+                </p>
+
+                <p>
+                    From your first journey into the wizarding world to the
+                    friendships, discoveries, and challenges that await you,
+                    every year will bring another chapter of your life at Hogwarts.
+                </p>
+
+                <p>
+                    And this is only the beginning.
+                </p>
+            </article>
+
+
+            <!-- End of Year -->
+            <footer class="chapter-footer">
+
+                <p id="chapter-progress">
+                    YEAR 1 OF 7
+                </p>
+
+                <button
+                    type="button"
+                    id="continue-reading"
+                >
+                    Continue to the Next Year →
+                </button>
+
+            </footer>
+
+        </section>
+
+
+        <!-- Book Footer -->
+        <footer class="book-footer">
+            <p>
+                YOUR HOGWARTS CHRONICLE
+            </p>
+
+            <p>
+                Every witch and wizard has a story. This one is yours.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Story navigation and rendering logic will go here -->
+    <script src="js/book.js"></script>
+
+</body>
+</html>

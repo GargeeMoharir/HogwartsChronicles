@@ -1,0 +1,22 @@
+{
+    "identity": {
+        "name": "Elara Vance",
+        "era": "Canon"
+    },
+    "archetype": "The Observant Mediator",
+    "title": "The Silent Sentinel of the Library",
+    "summary": "You are a deeply cerebral presence who navigates the halls of Hogwarts with a quiet, analytical gaze, prioritizing the pursuit of understanding over the pursuit of recognition. While you often keep to the periphery, your sharp perception of others' emotional burdens frequently pulls you into the center of conflicts you would otherwise prefer to observe from afar.",
+    "strengths": [
+        "Profound empathetic intuition",
+        "Rational, objective problem-solving",
+        "Steadfast, quiet loyalty to those you deem worthy"
+    ],
+    "flaws": [
+        "A tendency toward emotional detachment to avoid vulnerability",
+        "Occasional moral rigidity when judging the actions of others",
+        "Over-reliance on self-sufficiency that isolates you from potential allies"
+    ],
+    "coreMotivation": "To uncover the underlying 'why' of magical phenomena and human behavior, seeking a sense of order in a volatile world.",
+    "socialNature": "You operate as a solitary figure, only engaging in deep, meaningful connections that are built on shared intellectual curiosity or the necessity of providing steadying, non-judgmental support to a select few.",
+    "innerConflict": "You possess a profound capacity to care for others, yet you fear that true vulnerability is a liability, leading you to constantly balance your instinct to help with your intense need for personal autonomy and privacy."
+}

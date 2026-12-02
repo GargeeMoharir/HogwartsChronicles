@@ -1,0 +1,2084 @@
+/* ============================================================
+   THE HOGWARTS CHRONICLE
+   FINAL REVEAL PAGE
+   ============================================================ */
+
+
+/* ============================================================
+   ROOT
+   ============================================================ */
+
+:root {
+    --background: #0a0c14;
+    --background-deep: #070810;
+
+    --gold: #e9c176;
+    --gold-soft: #c5a059;
+    --gold-dim: rgba(197, 160, 89, 0.35);
+    --gold-faint: rgba(197, 160, 89, 0.12);
+
+    --ivory: #e9e1d8;
+    --muted: #d1c5b4;
+
+    --border: rgba(197, 160, 89, 0.2);
+    --border-strong: rgba(197, 160, 89, 0.4);
+
+    --serif: "Libre Caslon Text", serif;
+    --sans: "DM Sans", sans-serif;
+}
+
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(197, 160, 89, 0.07),
+            transparent 32%
+        ),
+        var(--background);
+
+    color: var(--ivory);
+
+    font-family: var(--sans);
+
+    overflow-x: hidden;
+}
+
+
+/* ============================================================
+   ATMOSPHERE
+   ============================================================ */
+
+.chronicle-atmosphere {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+
+/* Ambient central light */
+
+.ambient-glow {
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    left: 50%;
+    top: 18%;
+
+    transform: translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(197, 160, 89, 0.08) 0%,
+            rgba(197, 160, 89, 0.035) 30%,
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    animation: ambient-breathe 8s ease-in-out infinite;
+}
+
+@keyframes ambient-breathe {
+
+    0%,
+    100% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+
+
+/* ============================================================
+   MAGIC ORBITS
+   ============================================================ */
+
+.magic-orbit {
+    position: absolute;
+
+    left: 50%;
+    top: 15%;
+
+    border: 1px solid rgba(197, 160, 89, 0.06);
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    animation: orbit-drift 18s linear infinite;
+}
+
+.orbit-one {
+    width: 700px;
+    height: 700px;
+}
+
+.orbit-two {
+    width: 1050px;
+    height: 1050px;
+
+    animation-duration: 27s;
+    animation-direction: reverse;
+}
+
+.orbit-three {
+    width: 1400px;
+    height: 1400px;
+
+    animation-duration: 38s;
+}
+
+@keyframes orbit-drift {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+    }
+}
+
+
+/* ============================================================
+   FLOATING PARTICLES
+   ============================================================ */
+
+.floating-particle {
+    position: absolute;
+
+    color: var(--gold);
+
+    font-family: var(--serif);
+
+    opacity: 0.25;
+
+    animation:
+        particle-float 7s ease-in-out infinite,
+        particle-flicker 4s ease-in-out infinite;
+}
+
+.particle-one {
+    top: 12%;
+    left: 13%;
+    font-size: 13px;
+}
+
+.particle-two {
+    top: 28%;
+    right: 17%;
+    font-size: 9px;
+
+    animation-delay: -2s;
+}
+
+.particle-three {
+    top: 47%;
+    left: 8%;
+    font-size: 15px;
+
+    animation-delay: -4s;
+}
+
+.particle-four {
+    top: 62%;
+    right: 10%;
+    font-size: 8px;
+
+    animation-delay: -1s;
+}
+
+.particle-five {
+    top: 79%;
+    left: 18%;
+    font-size: 12px;
+
+    animation-delay: -3s;
+}
+
+.particle-six {
+    top: 88%;
+    right: 22%;
+    font-size: 7px;
+
+    animation-delay: -5s;
+}
+
+@keyframes particle-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+@keyframes particle-flicker {
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+
+/* ============================================================
+   MAIN CONTAINER
+   ============================================================ */
+
+.chronicle-container {
+    position: relative;
+
+    z-index: 1;
+
+    width: min(1100px, calc(100% - 48px));
+
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   GENERIC SECTION
+   ============================================================ */
+
+.reveal-section {
+    position: relative;
+
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 120px 0;
+}
+
+
+/* ============================================================
+   OPENING
+   ============================================================ */
+
+.chronicle-opening {
+    min-height: 100vh;
+
+    padding-top: 80px;
+}
+
+.chronicle-eyebrow,
+.section-eyebrow {
+    color: var(--gold-soft);
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.32em;
+
+    text-transform: uppercase;
+}
+
+
+/* Opening symbol */
+
+.opening-symbol {
+    position: relative;
+
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 38px 0 28px;
+}
+
+.opening-symbol::before,
+.opening-symbol::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border: 1px solid var(--gold-dim);
+
+    border-radius: 50%;
+
+    animation: opening-ring 5s ease-in-out infinite;
+}
+
+.opening-symbol::after {
+    inset: 10px;
+
+    border-color: rgba(197, 160, 89, 0.18);
+
+    animation-delay: -2.5s;
+}
+
+.opening-symbol span {
+    color: var(--gold);
+
+    font-size: 21px;
+
+    text-shadow:
+        0 0 16px rgba(233, 193, 118, 0.55);
+
+    animation: symbol-pulse 4s ease-in-out infinite;
+}
+
+@keyframes opening-ring {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(0.96);
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.04);
+        opacity: 1;
+    }
+}
+
+@keyframes symbol-pulse {
+
+    0%,
+    100% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* Opening title */
+
+.chronicle-opening h1 {
+    max-width: 800px;
+
+    color: var(--ivory);
+
+    font-family: var(--serif);
+
+    font-size: clamp(48px, 7vw, 78px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.025em;
+}
+
+.opening-description {
+    max-width: 560px;
+
+    margin-top: 28px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    font-weight: 300;
+}
+
+
+/* Scroll indicator */
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 42px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: rgba(209, 197, 180, 0.45);
+
+    font-size: 9px;
+
+    letter-spacing: 0.25em;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 45px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(197, 160, 89, 0.6),
+            transparent
+        );
+
+    animation: scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+
+    0%,
+    100% {
+        transform: scaleY(0.5);
+        transform-origin: top;
+    }
+
+    50% {
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+}
+
+
+/* ============================================================
+   SECTION HEADINGS
+   ============================================================ */
+
+.section-eyebrow {
+    margin-bottom: 18px;
+}
+
+.reveal-section h2 {
+    color: var(--ivory);
+
+    font-family: var(--serif);
+
+    font-size: clamp(32px, 5vw, 52px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.015em;
+}
+
+.section-description {
+    max-width: 620px;
+
+    margin-top: 28px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    font-weight: 300;
+}
+
+
+/* ============================================================
+   WAND
+   ============================================================ */
+
+.wand-section {
+    min-height: 100vh;
+    position: relative;
+}
+
+
+/* ============================================================
+   WAND DISPLAY
+   ============================================================ */
+
+.wand-display {
+    position: relative;
+
+    width: min(900px, 94vw);
+    height: 230px;
+
+    margin-top: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ============================================================
+   WAND AMBIENT GLOW
+   ============================================================ */
+
+.wand-aura {
+    position: absolute;
+
+    left: 8%;
+    right: 3%;
+
+    top: 50%;
+
+    height: 35px;
+
+    transform: translateY(-50%);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(233, 193, 118, 0.16),
+            rgba(233, 193, 118, 0.05) 35%,
+            transparent 72%
+        );
+
+    filter: blur(15px);
+
+    opacity: 0.7;
+
+    animation: wand-aura-pulse 4s ease-in-out infinite;
+}
+
+@keyframes wand-aura-pulse {
+
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: translateY(-50%) scaleX(0.92);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: translateY(-50%) scaleX(1.04);
+    }
+}
+
+
+/* ============================================================
+   ACTUAL WAND
+   ============================================================ */
+
+.wand-visual {
+    position: relative;
+
+    width: min(760px, 86vw);
+    height: 82px;
+
+    transform: rotate(-3deg);
+
+    filter:
+        drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65))
+        drop-shadow(0 0 9px rgba(233, 193, 118, 0.12));
+}
+
+
+/* ============================================================
+   MAIN WAND SHAFT
+   ============================================================ */
+
+.wand-core-line {
+    position: absolute;
+
+    left: 14%;
+    right: 4%;
+
+    top: 50%;
+
+    height: 14px;
+
+    transform: translateY(-50%);
+
+    border-radius:
+        3px
+        50%
+        50%
+        3px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #3c2918 0%,
+            #69492a 22%,
+            #8d6438 48%,
+            #54381f 72%,
+            #2d1e13 100%
+        );
+
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.08),
+        inset 0 -3px 3px rgba(0, 0, 0, 0.55);
+}
+
+
+/* subtle wood grain */
+
+.wand-core-line::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 2px 15px;
+
+    background:
+        repeating-linear-gradient(
+            175deg,
+            transparent 0px,
+            transparent 9px,
+            rgba(31, 18, 10, 0.38) 10px,
+            rgba(31, 18, 10, 0.38) 12px,
+            transparent 13px,
+            transparent 24px
+        );
+
+    opacity: 0.65;
+
+    border-radius: inherit;
+}
+
+
+/* highlight along shaft */
+
+.wand-core-line::after {
+    content: "";
+
+    position: absolute;
+
+    left: 7%;
+    right: 7%;
+
+    top: 2px;
+
+    height: 2px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(233, 193, 118, 0.38),
+            rgba(255, 220, 155, 0.5),
+            transparent
+        );
+
+    opacity: 0.65;
+}
+
+
+/* ============================================================
+   WAND HANDLE
+   ============================================================ */
+
+.wand-handle {
+    position: absolute;
+
+    left: 0;
+
+    top: 50%;
+
+    width: 145px;
+    height: 50px;
+
+    transform:
+        translateY(-50%)
+        rotate(1deg);
+
+    border-radius:
+        25px
+        8px
+        8px
+        24px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #24170e 0%,
+            #4c3019 18%,
+            #7c522b 42%,
+            #3b2515 67%,
+            #1e130b 100%
+        );
+
+    box-shadow:
+        inset 0 3px 3px rgba(255, 255, 255, 0.06),
+        inset 0 -5px 7px rgba(0, 0, 0, 0.7),
+        0 5px 9px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Carved handle texture */
+
+.wand-handle::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 5px 10px;
+
+    border-radius: inherit;
+
+    background:
+        repeating-linear-gradient(
+            165deg,
+            transparent 0px,
+            transparent 11px,
+            rgba(19, 11, 6, 0.7) 12px,
+            rgba(19, 11, 6, 0.7) 16px,
+            transparent 17px,
+            transparent 28px
+        );
+
+    opacity: 0.8;
+}
+
+
+/* Handle decorative bands */
+
+.wand-handle::after {
+    content: "";
+
+    position: absolute;
+
+    right: 18px;
+    top: 3px;
+
+    width: 8px;
+    height: 44px;
+
+    border-left: 2px solid rgba(197, 160, 89, 0.45);
+    border-right: 2px solid rgba(197, 160, 89, 0.22);
+
+    transform: skewX(-10deg);
+}
+
+
+/* ============================================================
+   WAND COLLAR / FERRULE
+   ============================================================ */
+
+.wand-visual::before {
+    content: "";
+
+    position: absolute;
+
+    left: 125px;
+
+    top: 50%;
+
+    width: 25px;
+    height: 42px;
+
+    transform: translateY(-50%);
+
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4d351e,
+            #b1854a,
+            #d1aa68,
+            #6e4b27,
+            #392516
+        );
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.3),
+        0 2px 5px rgba(0, 0, 0, 0.5);
+
+    z-index: 3;
+}
+
+
+/* ============================================================
+   WAND TIP — ROUNDED / NATURAL
+   ============================================================ */
+
+.wand-tip {
+    position: absolute;
+
+    right: 0;
+
+    top: 50%;
+
+    width: 58px;
+    height: 13px;
+
+    transform:
+        translateY(-50%)
+        scaleX(1.05);
+
+    transform-origin: left center;
+
+    clip-path: polygon(
+        0 8%,
+        82% 8%,
+        100% 28%,
+        100% 72%,
+        82% 92%,
+        0 92%
+    );
+
+    border-radius: 0 8px 8px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #4f351d 0%,
+            #956b38 38%,
+            #b08348 50%,
+            #654321 72%,
+            #382415 100%
+        );
+
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.08),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.5);
+
+    z-index: 2;
+}
+
+
+/* Small magical glow at the actual end */
+
+.wand-tip::after {
+    content: "";
+
+    position: absolute;
+
+    right: 1px;
+    top: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    transform: translateY(-50%);
+
+    border-radius: 50%;
+
+    background: #f3d28e;
+
+    box-shadow:
+        0 0 5px rgba(233, 193, 118, 0.75),
+        0 0 13px rgba(233, 193, 118, 0.35);
+
+    animation: wand-tip-glow 3s ease-in-out infinite;
+}
+
+@keyframes wand-tip-glow {
+
+    0%,
+    100% {
+        opacity: 0.55;
+
+        transform:
+            translateY(-50%)
+            scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            scale(1.25);
+    }
+}
+
+
+/* ============================================================
+   SMALL SPARKS AROUND WAND
+   ============================================================ */
+
+.wand-display::before,
+.wand-display::after {
+    content: "✦";
+
+    position: absolute;
+
+    color: var(--gold);
+
+    font-family: var(--serif);
+
+    font-size: 13px;
+
+    opacity: 0.45;
+
+    text-shadow:
+        0 0 10px rgba(233, 193, 118, 0.6);
+
+    animation: wand-spark-float 4s ease-in-out infinite;
+}
+
+.wand-display::before {
+    left: 13%;
+    top: 35%;
+}
+
+.wand-display::after {
+    right: 12%;
+    bottom: 30%;
+
+    font-size: 9px;
+
+    animation-delay: -2s;
+}
+
+@keyframes wand-spark-float {
+
+    0%,
+    100% {
+        transform:
+            translate(0, 0)
+            rotate(0deg);
+
+        opacity: 0.2;
+    }
+
+    50% {
+        transform:
+            translate(5px, -10px)
+            rotate(15deg);
+
+        opacity: 0.7;
+    }
+}
+
+
+/* ============================================================
+   WAND DETAILS
+   ============================================================ */
+
+.wand-details {
+    width: min(820px, 90vw);
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        1fr
+        auto
+        1fr
+        auto
+        1fr;
+
+    align-items: center;
+
+    margin-top: 20px;
+
+    padding: 24px 10px;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(197, 160, 89, 0.025),
+            transparent
+        );
+}
+
+.wand-property {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.property-label,
+.record-label,
+.root-label,
+.hook-label {
+    color: var(--gold-soft);
+
+    font-size: 9px;
+
+    letter-spacing: 0.2em;
+
+    text-transform: uppercase;
+}
+
+.wand-property > span:last-child {
+    color: var(--ivory);
+
+    font-family: var(--serif);
+
+    font-size: 15px;
+
+    line-height: 1.3;
+
+    text-align: center;
+}
+
+.property-divider {
+    width: 1px;
+    height: 34px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            var(--border-strong),
+            transparent
+        );
+}
+
+
+/* ============================================================
+   WAND DESCRIPTION
+   ============================================================ */
+
+.wand-section .section-description {
+    max-width: 620px;
+
+    margin-top: 30px;
+}
+
+/* ============================================================
+   PET
+   ============================================================ */
+
+.pet-card {
+    width: min(680px, 90vw);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 40px;
+
+    margin-top: 55px;
+
+    padding: 40px;
+
+    text-align: left;
+
+    background: rgba(10, 12, 20, 0.5);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 0 40px rgba(197, 160, 89, 0.035);
+
+    transition:
+        border-color 0.5s ease,
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.pet-card:hover {
+    border-color: var(--border-strong);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 50px rgba(197, 160, 89, 0.06);
+}
+
+.pet-symbol {
+    flex-shrink: 0;
+
+    width: 100px;
+    height: 100px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--gold-dim);
+
+    border-radius: 50%;
+
+    color: var(--gold);
+
+    font-size: 26px;
+}
+
+.pet-information {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.pet-type {
+    color: var(--gold-soft);
+
+    font-size: 9px;
+
+    letter-spacing: 0.22em;
+
+    text-transform: uppercase;
+}
+
+.pet-information h3 {
+    color: var(--ivory);
+
+    font-family: var(--serif);
+
+    font-size: 32px;
+
+    font-weight: 400;
+}
+
+.pet-information p:last-child {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   ROOTS
+   ============================================================ */
+
+.roots-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    margin-top: 50px;
+}
+
+.status-line {
+    width: 70px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold-dim)
+        );
+}
+
+.status-line:last-child {
+    background:
+        linear-gradient(
+            90deg,
+            var(--gold-dim),
+            transparent
+        );
+}
+
+#blood-status {
+    color: var(--gold);
+
+    font-family: var(--serif);
+
+    font-size: 18px;
+
+    letter-spacing: 0.08em;
+}
+
+.roots-content {
+    width: min(800px, 90vw);
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 1px;
+
+    margin-top: 45px;
+
+    background: var(--border);
+}
+
+.root-block {
+    padding: 40px;
+
+    text-align: left;
+
+    background:
+        rgba(10, 12, 20, 0.72);
+}
+
+.root-block p {
+    margin-top: 18px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.85;
+}
+
+
+/* ============================================================
+   PEOPLE
+   ============================================================ */
+
+.people-section {
+    min-height: 1100px;
+}
+
+
+/* Relationship constellation */
+
+.relationship-constellation {
+    position: relative;
+
+    width: min(950px, 95vw);
+
+    height: 620px;
+
+    margin-top: 60px;
+}
+
+
+/* Center */
+
+.relationship-center {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 150px;
+    height: 150px;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--gold-dim);
+
+    border-radius: 50%;
+
+    color: var(--gold);
+
+    font-family: var(--serif);
+
+    font-size: 18px;
+
+    letter-spacing: 0.12em;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(197, 160, 89, 0.08),
+            rgba(10, 12, 20, 0.8) 65%
+        );
+
+    box-shadow:
+        0 0 45px rgba(197, 160, 89, 0.08);
+}
+
+.center-ring {
+    position: absolute;
+
+    border: 1px solid rgba(197, 160, 89, 0.12);
+
+    border-radius: 50%;
+
+    animation: center-spin 14s linear infinite;
+}
+
+.ring-one {
+    width: 190px;
+    height: 190px;
+}
+
+.ring-two {
+    width: 235px;
+    height: 235px;
+
+    border-style: dashed;
+
+    animation-duration: 21s;
+
+    animation-direction: reverse;
+}
+
+@keyframes center-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Relationship nodes */
+
+.relationship {
+    position: absolute;
+
+    width: 270px;
+
+    text-align: center;
+}
+
+.relationship-love {
+    left: 3%;
+    top: 12%;
+}
+
+.relationship-best {
+    right: 3%;
+    top: 12%;
+}
+
+.relationship-rival {
+    left: 50%;
+    bottom: 4%;
+
+    transform: translateX(-50%);
+}
+
+.relationship-node {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    border: 1px solid var(--gold-dim);
+
+    border-radius: 50%;
+
+    color: var(--gold);
+
+    font-size: 14px;
+
+    background: rgba(10, 12, 20, 0.7);
+
+    box-shadow:
+        0 0 20px rgba(197, 160, 89, 0.05);
+}
+
+.relationship-label {
+    display: block;
+
+    color: var(--gold-soft);
+
+    font-size: 8px;
+
+    letter-spacing: 0.2em;
+
+    text-transform: uppercase;
+}
+
+.relationship h3 {
+    margin-top: 9px;
+
+    color: var(--ivory);
+
+    font-family: var(--serif);
+
+    font-size: 25px;
+
+    font-weight: 400;
+}
+
+.relationship p {
+    margin-top: 9px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.65;
+}
+
+
+/* Connecting lines */
+
+.relationship-constellation::before,
+.relationship-constellation::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 70%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold-faint),
+            transparent
+        );
+
+    transform:
+        translate(-50%, -50%)
+        rotate(26deg);
+
+    pointer-events: none;
+}
+
+.relationship-constellation::after {
+    transform:
+        translate(-50%, -50%)
+        rotate(-26deg);
+}
+
+
+/* Friend group */
+
+.friend-group {
+    width: min(850px, 90vw);
+
+    margin-top: 20px;
+
+    padding-top: 35px;
+
+    border-top: 1px solid var(--border);
+}
+
+.friend-group-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.friend-chip {
+    padding: 9px 16px;
+
+    color: var(--muted);
+
+    font-family: var(--serif);
+
+    font-size: 13px;
+
+    border: 1px solid var(--border);
+
+    background: rgba(10, 12, 20, 0.45);
+}
+
+
+/* ============================================================
+   HOGWARTS LIFE
+   ============================================================ */
+
+.hogwarts-record {
+    width: min(820px, 90vw);
+
+    margin-top: 55px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: left;
+}
+
+.record-row {
+    display: grid;
+
+    grid-template-columns: 220px 1fr;
+
+    align-items: center;
+
+    min-height: 75px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.record-row > span:last-child {
+    color: var(--ivory);
+
+    font-family: var(--serif);
+
+    font-size: 17px;
+}
+
+.reputation-row {
+    align-items: start;
+
+    padding-top: 25px;
+}
+
+.reputation-row p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   STORY HOOKS
+   ============================================================ */
+
+.story-hooks {
+    width: min(900px, 90vw);
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 1px;
+
+    margin-top: 60px;
+
+    background: var(--border);
+}
+
+.story-hook {
+    min-height: 250px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 38px 28px;
+
+    background:
+        rgba(10, 12, 20, 0.75);
+}
+
+.hook-number {
+    color: var(--gold);
+
+    font-family: var(--serif);
+
+    font-size: 20px;
+
+    margin-bottom: 22px;
+}
+
+.story-hook p {
+    margin-top: 18px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   FINAL STORY SECTION
+   ============================================================ */
+
+.story-start-section {
+    min-height: 90vh;
+
+    padding-bottom: 150px;
+}
+
+
+/* Final symbol */
+
+.final-symbol {
+    position: relative;
+
+    width: 100px;
+    height: 100px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 40px;
+
+    color: var(--gold);
+
+    font-size: 26px;
+}
+
+.final-symbol::before,
+.final-symbol::after {
+    content: "";
+
+    position: absolute;
+
+    border: 1px solid var(--gold-dim);
+
+    border-radius: 50%;
+}
+
+.final-symbol::before {
+    inset: 0;
+
+    animation: final-ring 9s linear infinite;
+}
+
+.final-symbol::after {
+    inset: 14px;
+
+    border-color: rgba(197, 160, 89, 0.12);
+
+    animation:
+        final-ring 6s linear infinite reverse;
+}
+
+@keyframes final-ring {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.story-start-section h2 {
+    font-size: clamp(40px, 6vw, 64px);
+}
+
+.story-start-section > p:not(.section-eyebrow) {
+    max-width: 500px;
+
+    margin-top: 22px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   STORY CTA
+   ============================================================ */
+
+.story-cta-wrapper {
+    width: min(720px, 90vw);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-top: 55px;
+}
+
+.cta-line {
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold-dim)
+        );
+}
+
+.cta-line:last-child {
+    background:
+        linear-gradient(
+            90deg,
+            var(--gold-dim),
+            transparent
+        );
+}
+
+#begin-story-button {
+    position: relative;
+
+    min-width: 220px;
+
+    padding: 16px 28px;
+
+    border: 1px solid var(--gold-dim);
+
+    background:
+        rgba(197, 160, 89, 0.04);
+
+    color: var(--gold);
+
+    font-family: var(--sans);
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s ease;
+}
+
+#begin-story-button span {
+    display: inline-block;
+
+    margin-left: 12px;
+
+    font-size: 16px;
+
+    transition: transform 0.4s ease;
+}
+
+#begin-story-button:hover {
+    border-color: rgba(233, 193, 118, 0.7);
+
+    background:
+        rgba(197, 160, 89, 0.08);
+
+    box-shadow:
+        0 0 30px rgba(197, 160, 89, 0.12);
+
+    transform: translateY(-2px);
+}
+
+#begin-story-button:hover span {
+    transform: translateX(5px);
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 800px) {
+
+    .chronicle-container {
+        width: min(100% - 32px, 680px);
+    }
+
+
+    .reveal-section {
+        min-height: auto;
+
+        padding: 110px 0;
+    }
+
+
+    /* Wand */
+
+    .wand-display {
+        margin-top: 45px;
+    }
+
+    .wand-visual {
+        width: 85vw;
+    }
+
+    .wand-details {
+        grid-template-columns: 1fr 1fr;
+
+        row-gap: 22px;
+
+        padding: 25px 15px;
+    }
+
+    .property-divider {
+        display: none;
+    }
+
+
+    /* ========================================================
+       Patronus Mobile
+       ======================================================== */
+
+    .patronus-section {
+        min-height: 100vh;
+
+        overflow: hidden;
+    }
+
+    .patronus-display {
+        width: 100vw;
+
+        height: 500px;
+
+        margin-top: 25px;
+        margin-left: calc(50% - 50vw);
+    }
+
+    .patronus-display::before {
+        width: 320px;
+        height: 230px;
+    }
+
+    .patronus-placeholder {
+        transform: scale(0.9);
+    }
+
+    .patronus-video {
+        width: 100vw;
+        height: 100%;
+
+        object-fit: contain;
+    }
+
+
+    /* Pet */
+
+    .pet-card {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 32px 25px;
+
+        gap: 25px;
+    }
+
+
+    /* Roots */
+
+    .roots-content {
+        grid-template-columns: 1fr;
+    }
+
+    .root-block {
+        padding: 30px;
+    }
+
+
+    /* People */
+
+    .people-section {
+        min-height: auto;
+    }
+
+    .relationship-constellation {
+        height: auto;
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 55px;
+
+        margin-top: 55px;
+    }
+
+    .relationship {
+        position: relative;
+
+        inset: auto;
+
+        width: min(310px, 85vw);
+
+        transform: none;
+    }
+
+    .relationship-center {
+        position: relative;
+
+        left: auto;
+        top: auto;
+
+        transform: none;
+
+        order: -1;
+    }
+
+    .relationship-love {
+        order: 0;
+    }
+
+    .relationship-best {
+        order: 1;
+    }
+
+    .relationship-rival {
+        order: 2;
+    }
+
+    .relationship-constellation::before,
+    .relationship-constellation::after {
+        display: none;
+    }
+
+
+    /* Hogwarts record */
+
+    .record-row {
+        grid-template-columns: 1fr;
+
+        gap: 9px;
+
+        padding: 22px 0;
+    }
+
+
+    /* Story hooks */
+
+    .story-hooks {
+        grid-template-columns: 1fr;
+    }
+
+    .story-hook {
+        min-height: 210px;
+    }
+
+
+    /* CTA */
+
+    .story-cta-wrapper {
+        gap: 12px;
+    }
+
+    .cta-line {
+        display: none;
+    }
+
+    #begin-story-button {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .chronicle-container {
+        width: calc(100% - 28px);
+    }
+
+    .chronicle-opening h1 {
+        font-size: 43px;
+    }
+
+    .reveal-section h2 {
+        font-size: 31px;
+    }
+
+    .section-description,
+    .opening-description {
+        font-size: 13px;
+    }
+
+    .wand-details {
+        grid-template-columns: 1fr;
+    }
+
+    .wand-property {
+        gap: 5px;
+    }
+
+    .patronus-display {
+        height: 450px;
+    }
+
+    .patronus-placeholder {
+        transform: scale(0.85);
+    }
+
+    .roots-status {
+        gap: 12px;
+    }
+
+    .status-line {
+        width: 35px;
+    }
+
+    .relationship-center {
+        width: 125px;
+        height: 125px;
+    }
+
+    .ring-one {
+        width: 160px;
+        height: 160px;
+    }
+
+    .ring-two {
+        width: 195px;
+        height: 195px;
+    }
+
+    .story-start-section h2 {
+        font-size: 40px;
+    }
+}
+
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+    }
+}

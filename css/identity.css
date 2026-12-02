@@ -1,0 +1,605 @@
+/* =========================================================
+   THE HOGWARTS CHRONICLE
+   NAME + ERA REVEAL
+   ========================================================= */
+
+:root {
+    --bg: #0a0c14;
+    --surface: #16130e;
+    --gold: #e9c176;
+    --gold-dark: #c5a059;
+    --ivory: #e9e1d8;
+    --muted: #d1c5b4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(197, 160, 89, 0.07),
+            transparent 42%
+        ),
+        var(--bg);
+    color: var(--ivory);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   ATMOSPHERE
+   ========================================================= */
+
+.identity-atmosphere {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ambient-glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(233, 193, 118, 0.09) 0%,
+        rgba(233, 193, 118, 0.035) 35%,
+        transparent 72%
+    );
+
+    filter: blur(10px);
+}
+
+
+/* =========================================================
+   MAGIC ORBITS
+   ========================================================= */
+
+.magic-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    border: 1px solid rgba(197, 160, 89, 0.12);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+.orbit-one {
+    width: 420px;
+    height: 420px;
+
+    animation: orbit-spin 28s linear infinite;
+}
+
+.orbit-two {
+    width: 650px;
+    height: 650px;
+
+    border-color: rgba(197, 160, 89, 0.07);
+
+    animation: orbit-spin-reverse 42s linear infinite;
+}
+
+.orbit-three {
+    width: 900px;
+    height: 900px;
+
+    border-color: rgba(197, 160, 89, 0.045);
+
+    animation: orbit-spin 60s linear infinite;
+}
+
+@keyframes orbit-spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes orbit-spin-reverse {
+    from {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}
+
+
+/* =========================================================
+   FLOATING PARTICLES
+   ========================================================= */
+
+.floating-particle {
+    position: absolute;
+
+    color: rgba(233, 193, 118, 0.45);
+
+    font-family: "Libre Caslon Text", serif;
+
+    animation:
+        particle-float 7s ease-in-out infinite,
+        particle-fade 5s ease-in-out infinite;
+}
+
+.particle-one {
+    top: 18%;
+    left: 20%;
+    font-size: 13px;
+    animation-delay: 0s;
+}
+
+.particle-two {
+    top: 30%;
+    right: 18%;
+    font-size: 18px;
+    animation-delay: 1.5s;
+}
+
+.particle-three {
+    bottom: 24%;
+    left: 15%;
+    font-size: 12px;
+    animation-delay: 3s;
+}
+
+.particle-four {
+    bottom: 18%;
+    right: 23%;
+    font-size: 17px;
+    animation-delay: 2s;
+}
+
+.particle-five {
+    top: 14%;
+    right: 35%;
+    font-size: 10px;
+    animation-delay: 4s;
+}
+
+@keyframes particle-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes particle-fade {
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.75;
+    }
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.identity-container {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(900px, calc(100% - 40px));
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   EYEBROW
+   ========================================================= */
+
+.identity-eyebrow {
+    margin: 0 0 48px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 0.28em;
+
+    color: rgba(233, 193, 118, 0.72);
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   REVEAL SECTIONS
+   ========================================================= */
+
+.reveal-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    opacity: 1;
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal-section.hidden {
+    display: none;
+}
+
+.reveal-intro {
+    margin: 0 0 38px;
+
+    max-width: 620px;
+
+    font-family: "Libre Caslon Text", serif;
+
+    font-size: 20px;
+    line-height: 1.6;
+
+    color: var(--muted);
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   MAGIC SYMBOL
+   ========================================================= */
+
+.magic-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 28px;
+
+    border: 1px solid rgba(233, 193, 118, 0.28);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(233, 193, 118, 0.08),
+        inset 0 0 15px rgba(233, 193, 118, 0.04);
+
+    animation: symbol-pulse 4s ease-in-out infinite;
+}
+
+.magic-symbol span {
+    color: var(--gold);
+
+    font-size: 17px;
+
+    text-shadow:
+        0 0 10px rgba(233, 193, 118, 0.55);
+}
+
+@keyframes symbol-pulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 20px rgba(233, 193, 118, 0.08),
+            inset 0 0 15px rgba(233, 193, 118, 0.04);
+    }
+
+    50% {
+        box-shadow:
+            0 0 30px rgba(233, 193, 118, 0.16),
+            inset 0 0 18px rgba(233, 193, 118, 0.06);
+    }
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.reveal-label {
+    margin: 0 0 20px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.3em;
+
+    color: rgba(233, 193, 118, 0.68);
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   CHARACTER NAME
+   ========================================================= */
+
+#character-name {
+    margin: 0;
+
+    font-family: "Libre Caslon Text", serif;
+
+    font-size: clamp(48px, 7vw, 82px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.02em;
+
+    color: var(--ivory);
+
+    text-shadow:
+        0 0 30px rgba(233, 193, 118, 0.12);
+
+    opacity: 0;
+
+    transform: translateY(18px);
+
+    animation: name-reveal 1.6s cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+}
+
+@keyframes name-reveal {
+    0% {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================================
+   ERA
+   ========================================================= */
+
+#era-reveal {
+    animation: era-enter 1s ease forwards;
+}
+
+#character-era {
+    margin: 10px 0 0;
+
+    font-family: "Libre Caslon Text", serif;
+
+    font-size: clamp(36px, 6vw, 68px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    letter-spacing: 0.015em;
+
+    color: var(--gold);
+
+    text-shadow:
+        0 0 25px rgba(233, 193, 118, 0.18);
+
+    opacity: 0;
+
+    animation: era-text-reveal 1.5s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        0.25s
+        forwards;
+}
+
+@keyframes era-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes era-text-reveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(7px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================================
+   CONTINUE
+   ========================================================= */
+
+.identity-continue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 62px;
+
+    animation: continue-enter 1s ease forwards;
+}
+
+.identity-continue.hidden {
+    display: none;
+}
+
+.continue-line {
+    width: 90px;
+    height: 1px;
+
+    margin-bottom: 28px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(197, 160, 89, 0.55),
+        transparent
+    );
+}
+
+#continue-character-button {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 15px 25px;
+
+    border: 1px solid rgba(197, 160, 89, 0.28);
+
+    background: rgba(10, 12, 20, 0.35);
+
+    color: var(--ivory);
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s ease,
+        background 0.4s ease;
+}
+
+#continue-character-button span {
+    color: var(--gold);
+
+    font-size: 18px;
+
+    transition: transform 0.4s ease;
+}
+
+#continue-character-button:hover {
+    border-color: rgba(197, 160, 89, 0.58);
+
+    background: rgba(197, 160, 89, 0.06);
+
+    box-shadow:
+        0 0 25px rgba(197, 160, 89, 0.12);
+
+    transform: translateY(-2px);
+}
+
+#continue-character-button:hover span {
+    transform: translateX(5px);
+}
+
+@keyframes continue-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        overflow: hidden;
+    }
+
+    .identity-container {
+        width: calc(100% - 32px);
+    }
+
+    .identity-eyebrow {
+        margin-bottom: 38px;
+        font-size: 9px;
+        letter-spacing: 0.22em;
+    }
+
+    .reveal-intro {
+        font-size: 17px;
+        margin-bottom: 30px;
+    }
+
+    .magic-symbol {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 24px;
+    }
+
+    #character-name {
+        font-size: clamp(40px, 12vw, 58px);
+    }
+
+    #character-era {
+        font-size: clamp(30px, 9vw, 48px);
+    }
+
+    .identity-continue {
+        margin-top: 48px;
+    }
+
+    .orbit-one {
+        width: 300px;
+        height: 300px;
+    }
+
+    .orbit-two {
+        width: 480px;
+        height: 480px;
+    }
+
+    .orbit-three {
+        width: 680px;
+        height: 680px;
+    }
+}

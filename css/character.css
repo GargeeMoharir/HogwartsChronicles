@@ -1,0 +1,1374 @@
+/* =========================================
+   THE HOGWARTS CHRONICLE
+   CHARACTER REVEAL
+   — ENCHANTED VERSION —
+========================================= */
+
+:root {
+    --background: #080a12;
+    --background-deep: #05070d;
+
+    --gold: #e9c176;
+    --gold-bright: #f6d894;
+    --gold-soft: #d9b56c;
+    --gold-muted: #c5a059;
+
+    --ivory: #e9e1d8;
+    --muted: #d1c5b4;
+
+    --line: rgba(197, 160, 89, 0.18);
+}
+
+
+/* =========================================
+   BASE
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--background);
+}
+
+body.character-page {
+    position: relative;
+
+    margin: 0;
+    min-height: 100vh;
+
+    color: var(--ivory);
+
+    font-family: 'DM Sans', sans-serif;
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 25%,
+            rgba(233, 193, 118, 0.075) 0%,
+            rgba(197, 160, 89, 0.025) 22%,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(197, 160, 89, 0.035) 0%,
+            transparent 42%
+        ),
+        linear-gradient(
+            180deg,
+            #080a12 0%,
+            #0a0c14 45%,
+            #070910 100%
+        );
+}
+
+
+/* =========================================
+   ENCHANTED PAGE BORDER
+========================================= */
+
+body.character-page::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+    border: 1px solid rgba(197, 160, 89, 0.1);
+
+    box-shadow:
+        inset 0 0 100px rgba(0, 0, 0, 0.4),
+        inset 0 0 250px rgba(197, 160, 89, 0.025);
+}
+
+
+/* =========================================
+   ATMOSPHERE
+========================================= */
+
+.character-atmosphere {
+    position: fixed;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CENTRAL MAGICAL AURA
+========================================= */
+
+.ambient-glow {
+    position: absolute;
+
+    width: 850px;
+    height: 850px;
+
+    top: 37%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(233, 193, 118, 0.075) 0%,
+            rgba(233, 193, 118, 0.035) 18%,
+            rgba(197, 160, 89, 0.015) 38%,
+            transparent 68%
+        );
+
+    filter: blur(3px);
+
+    animation:
+        aura-breathe 8s ease-in-out infinite,
+        aura-shift 16s ease-in-out infinite alternate;
+}
+
+@keyframes aura-breathe {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.07);
+    }
+}
+
+@keyframes aura-shift {
+    0% {
+        filter: blur(2px);
+    }
+
+    50% {
+        filter: blur(10px);
+    }
+
+    100% {
+        filter: blur(4px);
+    }
+}
+
+
+/* =========================================
+   MAGICAL ORBITS
+========================================= */
+
+.character-atmosphere::before {
+    content: "";
+
+    position: absolute;
+
+    width: 720px;
+    height: 720px;
+
+    top: 37%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(-18deg);
+
+    border: 1px solid rgba(197, 160, 89, 0.055);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 35px rgba(197, 160, 89, 0.025);
+
+    animation: orbit-one 32s linear infinite;
+}
+
+.character-atmosphere::after {
+    content: "";
+
+    position: absolute;
+
+    width: 510px;
+    height: 510px;
+
+    top: 37%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(25deg);
+
+    border: 1px solid rgba(233, 193, 118, 0.045);
+
+    border-radius: 50%;
+
+    animation: orbit-two 23s linear infinite reverse;
+}
+
+@keyframes orbit-one {
+    from {
+        transform: translate(-50%, -50%) rotate(-18deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(342deg);
+    }
+}
+
+@keyframes orbit-two {
+    from {
+        transform: translate(-50%, -50%) rotate(25deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(-335deg);
+    }
+}
+
+
+/* =========================================
+   FLOATING MAGICAL STARS
+========================================= */
+
+.floating-particle {
+    position: absolute;
+
+    color: var(--gold-bright);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    opacity: 0;
+
+    text-shadow:
+        0 0 5px rgba(233, 193, 118, 0.9),
+        0 0 15px rgba(233, 193, 118, 0.55),
+        0 0 28px rgba(233, 193, 118, 0.2);
+
+    animation:
+        star-drift 7s ease-in-out infinite,
+        star-glow 3s ease-in-out infinite alternate;
+}
+
+.particle-one {
+    top: 16%;
+    left: 12%;
+    font-size: 16px;
+}
+
+.particle-two {
+    top: 29%;
+    right: 15%;
+    font-size: 8px;
+    animation-delay: 1.8s;
+}
+
+.particle-three {
+    top: 63%;
+    left: 9%;
+    font-size: 13px;
+    animation-delay: 3.5s;
+}
+
+.particle-four {
+    top: 75%;
+    right: 10%;
+    font-size: 16px;
+    animation-delay: 1s;
+}
+
+.particle-five {
+    top: 46%;
+    right: 7%;
+    font-size: 8px;
+    animation-delay: 4.5s;
+}
+
+.particle-six {
+    top: 53%;
+    left: 17%;
+    font-size: 11px;
+    animation-delay: 2.5s;
+}
+
+@keyframes star-drift {
+    0%,
+    100% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.65);
+    }
+
+    20% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 0.25;
+        transform: translate3d(6px, -14px, 0) scale(1.1);
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes star-glow {
+    from {
+        text-shadow:
+            0 0 4px rgba(233, 193, 118, 0.5);
+    }
+
+    to {
+        text-shadow:
+            0 0 7px rgba(233, 193, 118, 1),
+            0 0 18px rgba(233, 193, 118, 0.55),
+            0 0 30px rgba(233, 193, 118, 0.2);
+    }
+}
+
+
+/* =========================================
+   MAGICAL DUST
+========================================= */
+
+.magic-dust {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: var(--gold-bright);
+
+    box-shadow:
+        0 0 4px rgba(246, 216, 148, 1),
+        0 0 10px rgba(233, 193, 118, 0.75),
+        0 0 20px rgba(233, 193, 118, 0.25);
+
+    animation:
+        dust-flicker 4s ease-in-out infinite,
+        dust-drift 8s ease-in-out infinite;
+}
+
+.dust-one {
+    top: 25%;
+    left: 27%;
+}
+
+.dust-two {
+    top: 41%;
+    right: 25%;
+    animation-delay: 2.5s;
+}
+
+.dust-three {
+    top: 69%;
+    left: 30%;
+    animation-delay: 3.5s;
+}
+
+.dust-four {
+    top: 62%;
+    right: 30%;
+    animation-delay: 1.5s;
+}
+
+@keyframes dust-flicker {
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    30% {
+        opacity: 0.85;
+        transform: scale(1.3);
+    }
+
+    55% {
+        opacity: 0.2;
+    }
+
+    75% {
+        opacity: 0.65;
+    }
+}
+
+@keyframes dust-drift {
+    0%,
+    100% {
+        margin-top: 0;
+        margin-left: 0;
+    }
+
+    50% {
+        margin-top: -18px;
+        margin-left: 7px;
+    }
+}
+
+
+/* =========================================
+   MAGICAL GLYPHS
+========================================= */
+
+.character-atmosphere {
+    --glyph-color: rgba(233, 193, 118, 0.2);
+}
+
+.character-atmosphere::marker {
+    display: none;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.character-container {
+    position: relative;
+
+    z-index: 1;
+
+    width: min(1100px, calc(100% - 64px));
+
+    margin-inline: auto;
+
+    min-height: 100vh;
+
+    padding:
+        88px
+        0
+        105px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.character-eyebrow {
+    margin: 0;
+
+    color: var(--gold-muted);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.32em;
+
+    text-transform: uppercase;
+
+    opacity: 0;
+
+    animation: fade-up 0.9s ease forwards;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.character-introduction {
+    margin-top: 48px;
+
+    opacity: 0;
+
+    animation: fade-up 1s ease forwards;
+    animation-delay: 0.35s;
+}
+
+.character-intro {
+    margin: 0 0 13px;
+
+    color: var(--muted);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    font-size: 18px;
+
+    line-height: 1.5;
+}
+
+.character-question {
+    margin: 0;
+
+    color: var(--ivory);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    font-size: clamp(48px, 6vw, 72px);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: -0.03em;
+
+    text-shadow:
+        0 0 20px rgba(233, 225, 216, 0.05),
+        0 0 60px rgba(233, 193, 118, 0.025);
+}
+
+
+/* =========================================
+   IDENTITY
+========================================= */
+
+.character-identity {
+    position: relative;
+
+    width: 100%;
+
+    margin-top: 70px;
+
+    padding: 0 20px;
+
+    opacity: 0;
+
+    animation:
+        identity-reveal 1.3s ease forwards,
+        identity-glow 4s ease-in-out 2.2s infinite;
+}
+
+
+/* =========================================
+   MAGICAL DIVIDER
+========================================= */
+
+.identity-line {
+    position: relative;
+
+    width: 100%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(197, 160, 89, 0.08) 8%,
+            rgba(197, 160, 89, 0.4) 50%,
+            rgba(197, 160, 89, 0.08) 92%,
+            transparent 100%
+        );
+}
+
+
+/*
+   Magical light traveling across divider.
+*/
+
+.identity-line::before {
+    content: "";
+
+    position: absolute;
+
+    top: -2px;
+    left: -10%;
+
+    width: 90px;
+    height: 5px;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(246, 216, 148, 0.65),
+            transparent 70%
+        );
+
+    filter: blur(2px);
+
+    animation: spell-travel 5s ease-in-out infinite;
+}
+
+@keyframes spell-travel {
+    0% {
+        left: -10%;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        left: 50%;
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        opacity: 0;
+    }
+}
+
+
+/* center star */
+
+.identity-line::after {
+    content: "✦";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    padding: 0 13px;
+
+    background: #090b13;
+
+    color: var(--gold-bright);
+
+    font-size: 9px;
+
+    text-shadow:
+        0 0 7px rgba(233, 193, 118, 1),
+        0 0 18px rgba(233, 193, 118, 0.45);
+
+    animation: center-star-pulse 3s ease-in-out infinite;
+}
+
+@keyframes center-star-pulse {
+    0%,
+    100% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+
+/* =========================================
+   IDENTITY TEXT
+========================================= */
+
+.identity-label {
+    margin: 29px 0 19px;
+
+    color: var(--gold-muted);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.27em;
+
+    text-transform: uppercase;
+}
+
+#character-archetype {
+    position: relative;
+
+    margin: 0;
+
+    color: var(--gold-bright);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    font-size: clamp(38px, 5vw, 58px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.025em;
+
+    text-shadow:
+        0 0 15px rgba(233, 193, 118, 0.15),
+        0 0 40px rgba(233, 193, 118, 0.07);
+
+    animation: archetype-glow 4s ease-in-out infinite;
+}
+
+@keyframes archetype-glow {
+    0%,
+    100% {
+        text-shadow:
+            0 0 12px rgba(233, 193, 118, 0.1),
+            0 0 30px rgba(233, 193, 118, 0.04);
+    }
+
+    50% {
+        text-shadow:
+            0 0 18px rgba(233, 193, 118, 0.2),
+            0 0 45px rgba(233, 193, 118, 0.08);
+    }
+}
+
+.character-title {
+    margin: 14px auto 30px;
+
+    max-width: 650px;
+
+    color: var(--muted);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.character-summary {
+    width: min(720px, 100%);
+
+    margin-top: 44px;
+
+    opacity: 0;
+
+    animation: fade-up 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+#character-summary-text {
+    margin: 0;
+
+    color: var(--ivory);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    font-size: 19px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   STRENGTHS + WEAKNESSES
+========================================= */
+
+.character-details {
+    width: min(900px, 100%);
+
+    margin-top: 82px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    column-gap: 90px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    animation: fade-up 1s ease forwards;
+    animation-delay: 1.9s;
+}
+
+.character-detail {
+    position: relative;
+
+    padding: 0 28px;
+}
+
+
+/* central divider */
+
+.character-detail:first-child::after {
+    content: "";
+
+    position: absolute;
+
+    right: -45px;
+    top: 0;
+
+    width: 1px;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(197, 160, 89, 0.16) 12%,
+            rgba(197, 160, 89, 0.4) 50%,
+            rgba(197, 160, 89, 0.16) 88%,
+            transparent
+        );
+}
+
+
+/* glowing central point */
+
+.character-detail:first-child::before {
+    content: "✦";
+
+    position: absolute;
+
+    right: -45px;
+    top: 50%;
+
+    transform: translate(50%, -50%);
+
+    color: var(--gold-bright);
+
+    font-size: 8px;
+
+    text-shadow:
+        0 0 7px rgba(233, 193, 118, 1),
+        0 0 16px rgba(233, 193, 118, 0.5);
+
+    animation: divider-star 3s ease-in-out infinite;
+}
+
+@keyframes divider-star {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: translate(50%, -50%) scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(50%, -50%) scale(1.25);
+    }
+}
+
+
+.detail-label {
+    margin: 0 0 25px;
+
+    color: var(--gold-muted);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.25em;
+
+    text-transform: uppercase;
+}
+
+.detail-list {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.detail-list p {
+    width: 100%;
+
+    max-width: 330px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+}
+
+.detail-list p::before {
+    content: "✧";
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--gold-muted);
+
+    font-size: 8px;
+
+    text-shadow:
+        0 0 7px rgba(233, 193, 118, 0.8);
+}
+
+
+/* =========================================
+   INNER CHARACTER
+========================================= */
+
+.character-inner {
+    position: relative;
+
+    width: min(900px, 100%);
+
+    margin-top: 78px;
+
+    padding:
+        46px
+        20px
+        0;
+
+    border-top: 1px solid var(--line);
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    column-gap: 90px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    animation: fade-up 1s ease forwards;
+    animation-delay: 2.2s;
+}
+
+
+/* magical ornament over border */
+
+.character-inner::before {
+    content: "✧   ✦   ✧";
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    transform: translate(-50%, -50%);
+
+    padding: 0 18px;
+
+    background: #090b13;
+
+    color: rgba(233, 193, 118, 0.65);
+
+    font-size: 8px;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 9px rgba(233, 193, 118, 0.4);
+
+    animation: ornament-pulse 4s ease-in-out infinite;
+}
+
+@keyframes ornament-pulse {
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.inner-block {
+    position: relative;
+
+    padding: 0 22px;
+}
+
+.inner-block::before {
+    content: "✦";
+
+    display: block;
+
+    margin-bottom: 13px;
+
+    color: rgba(197, 160, 89, 0.7);
+
+    font-size: 8px;
+
+    text-shadow:
+        0 0 8px rgba(233, 193, 118, 0.7);
+}
+
+.inner-block p:not(.detail-label) {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-family: 'Libre Caslon Text', serif;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   CONTINUE
+========================================= */
+
+.character-continue {
+    margin-top: 88px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 22px;
+
+    opacity: 0;
+
+    animation: fade-up 1s ease forwards;
+    animation-delay: 2.7s;
+}
+
+.continue-line {
+    position: relative;
+
+    width: 200px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(197, 160, 89, 0.5),
+            transparent
+        );
+}
+
+.continue-line::before,
+.continue-line::after {
+    content: "✦";
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--gold-muted);
+
+    font-size: 6px;
+
+    text-shadow:
+        0 0 8px rgba(233, 193, 118, 0.8);
+}
+
+.continue-line::before {
+    left: 35px;
+}
+
+.continue-line::after {
+    right: 35px;
+}
+
+
+#continue-button {
+    position: relative;
+
+    appearance: none;
+
+    border: 1px solid rgba(197, 160, 89, 0.38);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(197, 160, 89, 0.055),
+            rgba(10, 12, 20, 0.5)
+        );
+
+    color: var(--ivory);
+
+    padding: 15px 28px;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.19em;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.45s ease,
+        background 0.45s ease,
+        box-shadow 0.45s ease,
+        transform 0.45s ease;
+}
+
+
+/* traveling magical shimmer */
+
+#continue-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -80%;
+
+    width: 45%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(233, 193, 118, 0.14),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation: button-spell 5s ease-in-out infinite;
+}
+
+@keyframes button-spell {
+    0% {
+        left: -80%;
+    }
+
+    45%,
+    100% {
+        left: 130%;
+    }
+}
+
+#continue-button span {
+    position: relative;
+
+    display: inline-block;
+
+    margin-left: 13px;
+
+    color: var(--gold-bright);
+
+    font-size: 16px;
+
+    transition:
+        transform 0.45s ease,
+        text-shadow 0.45s ease;
+}
+
+#continue-button:hover {
+    border-color: rgba(233, 193, 118, 0.8);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(197, 160, 89, 0.1),
+            rgba(10, 12, 20, 0.55)
+        );
+
+    box-shadow:
+        0 0 25px rgba(197, 160, 89, 0.15),
+        0 0 60px rgba(197, 160, 89, 0.045),
+        inset 0 0 20px rgba(197, 160, 89, 0.035);
+
+    transform: translateY(-3px);
+}
+
+#continue-button:hover span {
+    transform: translateX(7px);
+
+    text-shadow:
+        0 0 8px rgba(233, 193, 118, 1),
+        0 0 18px rgba(233, 193, 118, 0.55);
+}
+
+
+/* =========================================
+   REVEAL ANIMATIONS
+========================================= */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes identity-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes identity-glow {
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.035);
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .character-container {
+        width: min(100% - 34px, 600px);
+
+        padding-top: 75px;
+        padding-bottom: 70px;
+    }
+
+    .character-introduction {
+        margin-top: 38px;
+    }
+
+    .character-intro {
+        font-size: 16px;
+    }
+
+    .character-question {
+        font-size: 45px;
+    }
+
+    .character-identity {
+        margin-top: 52px;
+
+        padding: 0;
+    }
+
+    #character-archetype {
+        font-size: 37px;
+    }
+
+    .character-title {
+        font-size: 15px;
+
+        line-height: 1.65;
+    }
+
+    #character-summary-text {
+        font-size: 17px;
+
+        line-height: 1.8;
+    }
+
+
+    .character-details {
+        width: 100%;
+
+        grid-template-columns: 1fr;
+
+        row-gap: 52px;
+
+        margin-top: 62px;
+    }
+
+    .character-detail {
+        padding: 0 12px;
+    }
+
+    .character-detail:first-child::after,
+    .character-detail:first-child::before {
+        display: none;
+    }
+
+
+    .character-inner {
+        width: 100%;
+
+        grid-template-columns: 1fr;
+
+        row-gap: 48px;
+
+        margin-top: 62px;
+
+        padding:
+            42px
+            0
+            0;
+    }
+
+    .inner-block {
+        padding: 0 12px;
+    }
+
+
+    .ambient-glow {
+        width: 500px;
+        height: 500px;
+    }
+
+    .character-atmosphere::before {
+        width: 470px;
+        height: 470px;
+    }
+
+    .character-atmosphere::after {
+        width: 330px;
+        height: 330px;
+    }
+
+
+    .particle-one,
+    .particle-three,
+    .particle-six {
+        left: 5%;
+    }
+
+    .particle-two,
+    .particle-four,
+    .particle-five {
+        right: 5%;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

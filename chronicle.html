@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Chronicle — The Hogwarts Chronicle</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Libre+Caslon+Text:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#0a0c14",
+                        primary: "#e9c176",
+                        "primary-container": "#c5a059",
+                        "on-background": "#e9e1d8",
+                        "on-surface": "#e9e1d8",
+                        "on-surface-variant": "#d1c5b4"
+                    },
+
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        display: ["Libre Caslon Text", "serif"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="css/chronicle.css">
+</head>
+
+
+<body class="chronicle-page">
+
+    <!-- ===================================================== -->
+    <!-- ATMOSPHERE -->
+    <!-- ===================================================== -->
+
+    <div class="chronicle-atmosphere" aria-hidden="true">
+
+        <div class="ambient-glow"></div>
+
+        <div class="magic-orbit orbit-one"></div>
+        <div class="magic-orbit orbit-two"></div>
+        <div class="magic-orbit orbit-three"></div>
+
+        <span class="floating-particle particle-one">✦</span>
+        <span class="floating-particle particle-two">·</span>
+        <span class="floating-particle particle-three">✧</span>
+        <span class="floating-particle particle-four">·</span>
+        <span class="floating-particle particle-five">✦</span>
+        <span class="floating-particle particle-six">·</span>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- MAIN CHRONICLE -->
+    <!-- ===================================================== -->
+
+    <main class="chronicle-container">
+
+
+        <!-- ================================================= -->
+        <!-- OPENING -->
+        <!-- ================================================= -->
+
+        <section class="chronicle-opening reveal-section">
+
+            <p class="chronicle-eyebrow">
+                THE CHRONICLE KNOWS YOU
+            </p>
+
+            <div class="opening-symbol" aria-hidden="true">
+                <span>✦</span>
+            </div>
+
+            <h1>
+                There is more to<br>
+                your story.
+            </h1>
+
+            <p class="opening-description">
+                Your house has been chosen. Your identity has taken shape.
+                Now the Chronicle reveals the world that will become yours.
+            </p>
+
+            <div class="scroll-indicator">
+                <span>SCROLL TO DISCOVER</span>
+                <div class="scroll-line"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- WAND -->
+        <!-- ================================================= -->
+
+        <section class="wand-section reveal-section">
+
+            <p class="section-eyebrow">
+                YOUR WAND
+            </p>
+
+            <h2>
+                The wand chooses you.
+            </h2>
+
+            <div class="wand-display">
+
+                <div class="wand-aura"></div>
+
+                <div class="wand-visual" aria-hidden="true">
+                    <div class="wand-core-line"></div>
+                    <div class="wand-handle"></div>
+                    <div class="wand-tip"></div>
+                </div>
+
+            </div>
+
+
+            <div class="wand-details">
+
+                <div class="wand-property">
+                    <span class="property-label">WOOD</span>
+                    <span id="wand-wood">—</span>
+                </div>
+
+                <div class="property-divider"></div>
+
+                <div class="wand-property">
+                    <span class="property-label">CORE</span>
+                    <span id="wand-core">—</span>
+                </div>
+
+                <div class="property-divider"></div>
+
+                <div class="wand-property">
+                    <span class="property-label">LENGTH</span>
+                    <span id="wand-length">—</span>
+                </div>
+
+                <div class="property-divider"></div>
+
+                <div class="wand-property">
+                    <span class="property-label">FLEXIBILITY</span>
+                    <span id="wand-flexibility">—</span>
+                </div>
+
+            </div>
+
+
+            <p id="wand-description" class="section-description">
+                —
+            </p>
+
+        </section>
+
+
+        <!-- ================================================= -->
+<!-- PATRONUS -->
+<!-- ================================================= -->
+
+<section class="patronus-section reveal-section">
+
+    <p class="section-eyebrow">
+        YOUR PATRONUS
+    </p>
+
+    <h2>
+        What answers when you call?
+    </h2>
+
+    <h3 id="patronus-animal">
+        —
+    </h3>
+
+    <p id="patronus-description" class="section-description">
+        —
+    </p>
+
+</section>
+
+
+        <!-- ================================================= -->
+        <!-- PET -->
+        <!-- ================================================= -->
+
+        <section class="pet-section reveal-section">
+
+            <p class="section-eyebrow">
+                YOUR COMPANION
+            </p>
+
+            <h2>
+                You were never meant to walk alone.
+            </h2>
+
+
+            <div class="pet-card">
+
+                <div class="pet-symbol" aria-hidden="true">
+                    ✧
+                </div>
+
+                <div class="pet-information">
+
+                    <p id="pet-type" class="pet-type">
+                        —
+                    </p>
+
+                    <h3 id="pet-name">
+                        —
+                    </h3>
+
+                    <p id="pet-description">
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- ROOTS -->
+        <!-- ================================================= -->
+
+        <section class="roots-section reveal-section">
+
+            <p class="section-eyebrow">
+                YOUR ROOTS
+            </p>
+
+            <h2>
+                Before Hogwarts, there was home.
+            </h2>
+
+
+            <div class="roots-status">
+
+                <span class="status-line"></span>
+
+                <span id="blood-status">
+                    —
+                </span>
+
+                <span class="status-line"></span>
+
+            </div>
+
+
+            <div class="roots-content">
+
+                <article class="root-block">
+
+                    <span class="root-label">
+                        YOUR FAMILY
+                    </span>
+
+                    <p id="family-description">
+                        —
+                    </p>
+
+                </article>
+
+
+                <article class="root-block">
+
+                    <span class="root-label">
+                        YOUR HOME LIFE
+                    </span>
+
+                    <p id="home-life">
+                        —
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- PEOPLE -->
+        <!-- ================================================= -->
+
+        <section class="people-section reveal-section">
+
+            <p class="section-eyebrow">
+                YOUR PEOPLE
+            </p>
+
+            <h2>
+                Every story is shaped by those who enter it.
+            </h2>
+
+
+            <div class="relationship-constellation">
+
+                <div class="relationship relationship-love">
+
+                    <div class="relationship-node">
+                        <span>✦</span>
+                    </div>
+
+                    <span class="relationship-label">
+                        THE ONE YOU'RE DRAWN TO
+                    </span>
+
+                    <h3 id="love-interest-name">
+                        —
+                    </h3>
+
+                    <p id="love-interest-description">
+                        —
+                    </p>
+
+                </div>
+
+
+                <div class="relationship relationship-best">
+
+                    <div class="relationship-node">
+                        <span>✧</span>
+                    </div>
+
+                    <span class="relationship-label">
+                        THE ONE WHO KNOWS YOU BEST
+                    </span>
+
+                    <h3 id="best-friend-name">
+                        —
+                    </h3>
+
+                    <p id="best-friend-description">
+                        —
+                    </p>
+
+                </div>
+
+
+                <div class="relationship-center">
+
+                    <div class="center-ring ring-one"></div>
+                    <div class="center-ring ring-two"></div>
+
+                    <span>
+                        YOU
+                    </span>
+
+                </div>
+
+
+                <div class="relationship relationship-rival">
+
+                    <div class="relationship-node">
+                        <span>✦</span>
+                    </div>
+
+                    <span class="relationship-label">
+                        THE ONE WHO CHALLENGES YOU
+                    </span>
+
+                    <h3 id="rival-name">
+                        —
+                    </h3>
+
+                    <p id="rival-description">
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="friend-group">
+
+                <span class="relationship-label">
+                    YOUR CIRCLE
+                </span>
+
+                <div id="friend-group-list" class="friend-group-list">
+                    <!-- Generated dynamically -->
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- HOGWARTS LIFE -->
+        <!-- ================================================= -->
+
+        <section class="hogwarts-life-section reveal-section">
+
+            <p class="section-eyebrow">
+                YOUR LIFE AT HOGWARTS
+            </p>
+
+            <h2>
+                The castle will know you well.
+            </h2>
+
+
+            <div class="hogwarts-record">
+
+                <div class="record-row">
+
+                    <span class="record-label">
+                        FAVOURITE SUBJECT
+                    </span>
+
+                    <span id="favourite-subject">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="record-row">
+
+                    <span class="record-label">
+                        FAVOURITE PROFESSOR
+                    </span>
+
+                    <span id="favourite-professor">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="record-row">
+
+                    <span class="record-label">
+                        NATURAL TALENT
+                    </span>
+
+                    <span id="natural-talent">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="record-row reputation-row">
+
+                    <span class="record-label">
+                        YOUR REPUTATION
+                    </span>
+
+                    <p id="hogwarts-reputation">
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- STORY HOOKS -->
+        <!-- ================================================= -->
+
+        <section class="story-hooks-section reveal-section">
+
+            <p class="section-eyebrow">
+                THE CHRONICLE KNOWS
+            </p>
+
+            <h2>
+                Three things that will shape your story.
+            </h2>
+
+
+            <div class="story-hooks">
+
+                <article class="story-hook">
+
+                    <span class="hook-number">
+                        I
+                    </span>
+
+                    <span class="hook-label">
+                        WHAT YOU WANT
+                    </span>
+
+                    <p id="personal-desire">
+                        —
+                    </p>
+
+                </article>
+
+
+                <article class="story-hook">
+
+                    <span class="hook-number">
+                        II
+                    </span>
+
+                    <span class="hook-label">
+                        WHAT HOLDS YOU BACK
+                    </span>
+
+                    <p id="vulnerability">
+                        —
+                    </p>
+
+                </article>
+
+
+                <article class="story-hook">
+
+                    <span class="hook-number">
+                        III
+                    </span>
+
+                    <span class="hook-label">
+                        WHAT AWAITS YOU
+                    </span>
+
+                    <p id="defining-hook">
+                        —
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- FINAL STORY CTA -->
+        <!-- ================================================= -->
+
+        <section class="story-start-section reveal-section">
+
+            <div class="final-symbol" aria-hidden="true">
+                ✦
+            </div>
+
+            <p class="section-eyebrow">
+                THE CHRONICLE IS COMPLETE
+            </p>
+
+            <h2>
+                Your story begins now.
+            </h2>
+
+            <p>
+                Everything you have chosen has led here.
+                The rest is waiting to be written.
+            </p>
+
+
+            <div class="story-cta-wrapper">
+
+                <div class="cta-line"></div>
+
+                <button id="begin-story-button">
+                    Begin your story
+                    <span>→</span>
+                </button>
+
+                <div class="cta-line"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/chronicle.js"></script>
+
+</body>
+</html>

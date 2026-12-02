@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Hogwarts Chronicle - Your Story</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Libre+Caslon+Text:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#16130e",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "outline-variant": "#4e4639",
+                        "on-tertiary-fixed": "#191b24",
+                        "surface-container-high": "#2d2924",
+                        "tertiary-fixed-dim": "#c5c5d1",
+                        "secondary-fixed": "#e4e2de",
+                        "surface-dim": "#16130e",
+                        "surface-container-lowest": "#110e09",
+                        "surface-container-highest": "#38342e",
+                        "on-primary-container": "#4e3700",
+                        "tertiary-container": "#a4a4b0",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#34302a",
+                        "tertiary": "#c5c5d1",
+                        "primary-fixed-dim": "#e9c176",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#261900",
+                        "on-secondary": "#30312e",
+                        "tertiary-fixed": "#e2e1ee",
+                        "on-primary": "#412d00",
+                        "surface-tint": "#e9c176",
+                        "surface-container": "#231f1a",
+                        "surface-bright": "#3d3933",
+                        "primary-fixed": "#ffdea5",
+                        "outline": "#9a8f80",
+                        "surface-container-low": "#1e1b16",
+                        "primary": "#e9c176",
+                        "secondary-fixed-dim": "#c8c6c3",
+                        "secondary": "#c8c6c3",
+                        "surface-variant": "#38342e",
+                        "inverse-primary": "#775a19",
+                        "on-tertiary-fixed-variant": "#454650",
+                        "on-surface": "#e9e1d8",
+                        "on-tertiary": "#2e3039",
+                        "on-secondary-fixed-variant": "#474744",
+                        "on-secondary-container": "#b6b5b1",
+                        "secondary-container": "#474744",
+                        "primary-container": "#c5a059",
+                        "surface": "#16130e",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "on-tertiary-container": "#393a44",
+                        "on-primary-fixed-variant": "#5d4201",
+                        "on-background": "#e9e1d8",
+                        "inverse-surface": "#e9e1d8",
+                        "on-surface-variant": "#d1c5b4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "32px",
+                        "margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["DM Sans"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "body-md": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-lg-mobile": ["Libre Caslon Text"],
+                        "display-md": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-md": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="relative min-h-screen flex items-center justify-center font-body-md antialiased text-on-background selection:bg-primary selection:text-on-primary">
+<!-- Background Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full z-0 opacity-80" -->
+<div class="absolute inset-0 w-full h-full z-0 opacity-80" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<!-- Atmospheric Overlay Layers -->
+ <div class="moon" aria-hidden="true"></div>
+ <div class="owl-flight" aria-hidden="true">
+    <video
+        src="assets/images/owl.mp4"
+        autoplay
+        muted
+        loop
+        playsinline></video>
+ </div>
+ <div class="magic-trail" araia-hidden="true">
+    <span class="magic-trail-spark"></span>
+ </div>
+<div class="fog-container">
+<!-- CSS driven fog simulation could go here, simplified to a textured gradient for performance -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+</div>
+<div id="particles"></div>
+<div class="vignette"></div>
+<!-- Main Content Container -->
+<main class="relative z-30 flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto h-full min-h-screen">
+<div class="flex flex-col items-center max-w-3xl space-y-unit">
+<!-- Eyebrow -->
+<div class="animate-fade-in-up delay-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-[0.2em] uppercase">
+                    The Wizarding World Awaits
+                </span>
+</div>
+<!-- Main Heading -->
+<h1 class="font-display-lg text-display-lg text-gradient-gold animate-fade-in-up delay-2 my-6">
+                YOUR HOGWARTS STORY
+            </h1>
+<!-- Supporting Text -->
+<div class="animate-fade-in-up delay-3 space-y-4 max-w-xl mx-auto">
+<p class="font-body-lg text-body-lg text-on-surface opacity-90">
+                    Somewhere in another version of history, you went to Hogwarts.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70 italic">
+                    Who you became was entirely up to you.
+                </p>
+</div>
+<!-- CTA Area -->
+<div class="mt-16 animate-fade-in-up delay-4 flex flex-col items-center space-y-4 w-full">
+<a href="story.html" class="group relative inline-flex items-center justify-center px-10 py-5 glass-surface gold-border rounded-DEFAULT transition-all duration-700 ease-out hover:-translate-y-1 hover:gold-glow hover:bg-surface-container overflow-hidden">
+<!-- Button inner glow -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-[rgba(233,193,118,0.1)] to-transparent -translate-x-full group-hover:animate-[shimmer_2s_infinite]"></div>
+<span class="relative z-10 flex items-center space-x-3 font-label-sm text-label-sm text-primary tracking-[0.15em] uppercase">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">
+                            auto_awesome
+                        </span>
+<span>Enter The Wizarding World</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<script src="js/main.js"></script>
+</body></html>

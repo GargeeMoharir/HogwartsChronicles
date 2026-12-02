@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Hogwarts Chronicle - Quiz</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Libre+Caslon+Text:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/questions.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#231f1a",
+                        "on-surface": "#e9e1d8",
+                        "on-secondary-fixed-variant": "#474744",
+                        "on-primary-fixed-variant": "#5d4201",
+                        "primary": "#e9c176",
+                        "tertiary-fixed": "#e2e1ee",
+                        "on-primary": "#412d00",
+                        "on-secondary-container": "#b6b5b1",
+                        "surface-container-high": "#2d2924",
+                        "surface-bright": "#3d3933",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#261900",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#30312e",
+                        "on-tertiary-fixed": "#191b24",
+                        "primary-fixed-dim": "#e9c176",
+                        "secondary-fixed": "#e4e2de",
+                        "inverse-primary": "#775a19",
+                        "inverse-on-surface": "#34302a",
+                        "on-error": "#690005",
+                        "surface-tint": "#e9c176",
+                        "surface-container-highest": "#38342e",
+                        "primary-fixed": "#ffdea5",
+                        "on-tertiary": "#2e3039",
+                        "on-surface-variant": "#d1c5b4",
+                        "background": "#16130e",
+                        "secondary": "#c8c6c3",
+                        "surface-container-low": "#1e1b16",
+                        "outline": "#9a8f80",
+                        "on-tertiary-container": "#393a44",
+                        "on-background": "#e9e1d8",
+                        "on-primary-container": "#4e3700",
+                        "secondary-fixed-dim": "#c8c6c3",
+                        "outline-variant": "#4e4639",
+                        "on-tertiary-fixed-variant": "#454650",
+                        "on-secondary-fixed": "#1b1c1a",
+                        "secondary-container": "#474744",
+                        "inverse-surface": "#e9e1d8",
+                        "tertiary-container": "#a4a4b0",
+                        "surface-container-lowest": "#110e09",
+                        "tertiary": "#c5c5d1",
+                        "surface": "#16130e",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#c5a059",
+                        "tertiary-fixed-dim": "#c5c5d1",
+                        "surface-dim": "#16130e",
+                        "surface-variant": "#38342e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "gutter": "32px",
+                        "container-max": "1280px",
+                        "section-gap": "128px",
+                        "unit": "8px",
+                        "margin-mobile": "24px"
+                    },
+                    fontFamily: {
+                        "body-md": ["DM Sans"],
+                        "display-md": ["Libre Caslon Text"],
+                        "body-lg": ["DM Sans"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "label-sm": ["DM Sans"],
+                        "headline-lg-mobile": ["Libre Caslon Text"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "display-md": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col overflow-x-hidden relative">
+<!-- Top Nav (Structural only, as per JSON) -->
+<header class="bg-background/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_20px_rgba(233,193,118,0.1)] fixed w-full top-0 z-50 flex justify-between items-center px-margin-desktop py-4 hidden md:flex">
+<div class="font-display-md text-display-md text-primary tracking-tighter">The Hogwarts Chronicle</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-300 cursor-pointer">history_edu</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-300 cursor-pointer">auto_stories</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col md:flex-row pt-[80px] min-h-screen relative z-10">
+<!-- Left Panel: Cinematic Image -->
+<section class="w-full md:w-[45%] h-64 md:h-[calc(100vh-80px)] md:sticky md:top-[80px] relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-background/50 to-background z-10 hidden md:block"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10 md:hidden"></div>
+<img id="question-image"
+     alt=""
+     class="absolute inset-0 w-full h-full object-cover object-center transform scale-105 transition-transform duration-[20s] ease-out hover:scale-110"
+     src="">
+</section>
+<!-- Right Panel: Quiz Interface -->
+<section class="w-full md:w-[55%] flex flex-col justify-start px-margin-mobile md:px-gutter lg:px-margin-desktop pt-12 md:pt-16 pb-40 relative z-20">
+<!-- Progress Bar -->
+<div class="w-full mb-12">
+<div class="flex justify-between font-label-sm text-label-sm uppercase text-on-surface-variant mb-4">
+<span id="question-number">Question 01</span>
+<span id="question-total">30</span>
+</div>
+<div class="h-[2px] w-full bg-surface-container-high rounded-full overflow-hidden">
+<div id="progress-fill" class="h-full bg-primary w-0 shadow-[0_0_10px_rgba(233,193,118,0.5)]">
+</div>
+</div>
+</div>
+<!-- Question -->
+<h2 id="question-text"
+    class="font-display-md text-display-md mb-12 text-on-surface leading-tight">
+</h2>
+<!-- Options -->
+<div id="options-container" class="flex flex-col gap-4 w-full max-w-xl"></div>
+<div id="custom-answer-container" class="w-full max-w-xl hidden">
+    <input
+        id="custom-answer-input"
+        type="text"
+        placeholder="Tell us your answer..."
+        class="w-full glass-panel border border-outline-variant/50 rounded-DEFAULT p-6 bg-transparent text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none transition-all duration-300"
+    />
+</div>
+</section>
+</main>
+<!-- Bottom Nav -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-between items-center px-margin-desktop py-6 bg-background/90 backdrop-blur-md shadow-[0_-10px_40px_rgba(0,0,0,0.8)] border-t border-primary/20">
+<button id="previous-button" class="border border-primary/50 text-primary bg-surface-container-low/40 px-8 py-3 flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest hover:shadow-[0_0_15px_rgba(233,193,118,0.3)] transition-all active:scale-98 duration-150">
+<span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+            Previous Page
+        </button>
+<button id="next-button" disabled class="bg-primary text-on-primary rounded-none px-8 py-3 flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-widest hover:shadow-[0_0_15px_rgba(233,193,118,0.3)] transition-all active:scale-98 duration-150">
+            Next Page
+            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</nav>
+<!-- Ambient Particles Script -->
+<script src="js/quiz.js"></script>
+</body></html>

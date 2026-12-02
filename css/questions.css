@@ -1,0 +1,32 @@
+        .glass-panel {
+            background: rgba(10, 12, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.2);
+        }
+        .particle {
+            position: absolute;
+            background-color: rgba(233, 193, 118, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 10s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+        }
+
+            
+        #previous-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        #previous-button:disabled:hover {
+            border-color: inherit;
+            box-shadow: none;
+        }
